@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square Yards Brand Kit</title>
+<meta name="description" content="Brand books for the five Square Yards verticals: Square Yards, Interior Company, Urban Money, Urban Money Wealth and Azuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Layout: a bright studio. Giant black BRAND KIT type on the wall, five real 3D brand books standing on the floor in front of it,
+     and a site crane hook overhead that picks a book up and brings it to you. */
+  :root{
+    color-scheme:light;
+    --wall:#f3f2ee; --ink:#0a0a0a; --muted:#77736a; --line:#dcd9d0;
+    --sy-yellow:#fbd96d; --sy-navy:#000454; --sy-teal:#0e9f6e;
+    --ic-coral:#f27869; --ic-yellow:#f8d37b; --ic-purple:#160b30; --ic-cream:#fff5d8;
+    --um-green:#00483d; --um-ink:#012322; --um-mint:#32e7a4; --um-mist:#ebf4ef;
+    --uw-obsidian:#0B0E11; --uw-gold-a:#BE9C5C; --uw-gold-b:#D3B46F; --uw-ivory:#F7F6F1;
+    --az-blue:#393F99; --az-amber:#F9B50D; --az-ink:#221F1F;
+    --sy-disp:"Sora","Helvetica Neue",Arial,sans-serif;
+    --sy-sans:"Inter","Helvetica Neue",Arial,sans-serif;
+    --sy-mono:"JetBrains Mono","Courier New",monospace;
+    --ic-serif:"Fraunces",Georgia,serif;
+    --um-disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --um-mono:"IBM Plex Mono","Courier New",monospace;
+    --gx:clamp(18px,4vw,56px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--wall)}
+  body{color:var(--ink);font-family:var(--sy-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  .stage{position:relative;height:100svh;min-height:560px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 18%,#fbfaf7 0%,var(--wall) 55%,#e6e4dc 100%)}
+  .bar{position:absolute;z-index:5;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:clamp(18px,3vh,30px) var(--gx);pointer-events:none}
+  .sy-lg{display:block;height:clamp(30px,4.4vh,40px);width:auto}
+  .bar .meta,.hint{font-family:var(--sy-mono);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
+  .hint{position:absolute;z-index:5;left:0;right:0;bottom:clamp(16px,3.4vh,32px);text-align:center;pointer-events:none}
+  .hint b{color:var(--ink);font-weight:600}
+
+  .giant{position:absolute;z-index:1;left:0;right:0;top:var(--gy,34%);transform:translateY(-50%);text-align:center;
+    font-family:var(--sy-disp);font-weight:800;font-size:15.4vw;line-height:.84;letter-spacing:-.04em;color:var(--ink);
+    white-space:nowrap;user-select:none;pointer-events:none;transition:opacity .7s}
+  .giant span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.85,.25,1) backwards}
+  .giant span+span{margin-left:.22em;animation-delay:.09s}
+  @keyframes rise{from{transform:translateY(34%);opacity:0}}
+  #gl{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .is-open .giant{opacity:.07}
+  .is-open .hint,.is-open .bar .meta{opacity:0}
+
+  /* the open book's right-hand page: real HTML laid exactly over the 3D paper */
+  .page{position:absolute;z-index:3;left:0;top:0;display:none;flex-direction:column;gap:1.05em;padding:1.7em 1.6em 1.5em;pointer-events:none}
+  .page.on{display:flex;pointer-events:auto}
+  .page .k{font-size:.6em;letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.7}
+  .page h2{font-size:1.16em;line-height:1.22;font-weight:700;text-wrap:balance}
+  .page ol{list-style:none;columns:2;column-gap:1.4em;font-size:.72em;line-height:1.28;counter-reset:c}
+  .page li{counter-increment:c;display:flex;gap:.6em;padding:.34em 0;break-inside:avoid;border-top:1px solid var(--rule)}
+  .page li::before{content:counter(c,decimal-leading-zero);font-family:var(--sy-mono);font-size:.82em;opacity:.55;padding-top:.12em}
+  .sw{display:flex;gap:.4em;margin-top:auto}
+  .sw i{flex:1;height:1.5em;border-radius:.28em;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:.8em;text-decoration:none;font-size:.86em;font-weight:700;padding:.95em 1.2em;border-radius:99em;transition:filter .25s}
+  .cta svg{width:1.05em;height:1.05em;flex:none;transition:transform .25s}
+  .cta:hover{filter:brightness(1.1)}
+  .cta:hover svg,.cta:focus-visible svg{transform:translate(.18em,-.18em)}
+  .cta:focus-visible{outline:.18em solid currentColor;outline-offset:.2em}
+  .page > *{opacity:0;transform:translateY(.8em);transition:opacity .4s,transform .5s cubic-bezier(.2,.85,.25,1)}
+  .page.in > *{opacity:1;transform:none;transition-delay:calc(var(--n,0)*.07s)}
+  .page > :nth-child(2){--n:1}.page > :nth-child(3){--n:2}.page > :nth-child(4){--n:3}.page > :nth-child(5){--n:4}
+  .p-sy{--rule:rgba(0,0,0,.14);color:#000} .p-sy h2{font-family:var(--sy-disp)} .p-sy .k{font-family:var(--sy-mono)}
+  .p-sy .cta{background:#000;color:var(--sy-yellow);font-family:var(--sy-disp)}
+  .p-ic{--rule:rgba(22,11,48,.14);color:var(--ic-purple)} .p-ic h2{font-family:var(--ic-serif);font-style:italic;font-weight:400;font-size:1.5em;line-height:1.14}
+  .p-ic .cta{background:var(--ic-purple);color:var(--ic-cream)}
+  .p-um{--rule:rgba(0,72,61,.16);color:var(--um-green)} .p-um h2{font-family:var(--um-disp)} .p-um .k{font-family:var(--um-mono)}
+  .p-um .cta{background:var(--um-green);color:var(--um-mint);font-family:var(--um-disp)}
+  .p-uw{--rule:rgba(20,23,26,.14);color:#14171A} .p-uw h2{font-family:var(--um-disp)} .p-uw .k{font-family:var(--um-mono)}
+  .p-uw .cta{background:linear-gradient(100deg,var(--uw-gold-a),var(--uw-gold-b));color:var(--uw-obsidian);font-family:var(--um-disp)}
+  .p-az{--rule:rgba(57,63,153,.2);color:var(--az-ink)} .p-az h2{font-family:var(--um-disp)} .p-az .k{font-family:var(--um-mono)}
+  .p-az .cta{background:var(--az-blue);color:#fff;font-family:var(--um-disp)}
+
+  .close{position:absolute;z-index:6;top:clamp(14px,2.6vh,26px);right:var(--gx);font-family:var(--sy-mono);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--sy-yellow);background:var(--ink);padding:11px 16px;border-radius:99px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+  .is-open .close{opacity:1;pointer-events:auto;transform:none}
+  .close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* keyboard route: these appear only when focused */
+  .keys{position:absolute;z-index:7;left:var(--gx);top:64px;display:flex;flex-direction:column;gap:6px}
+  .keys button{position:absolute;left:-200vw;white-space:nowrap;font-family:var(--sy-mono);font-size:12px;letter-spacing:.1em;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+  .keys button:focus-visible{position:static;outline:2px solid var(--sy-yellow);outline-offset:2px}
+
+  .links{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;padding:22px var(--gx) 30px;border-top:1px solid var(--line);
+    font-family:var(--sy-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:var(--wall)}
+  .links a{color:var(--muted);text-decoration:none}
+  .links a:hover,.links a:focus-visible{color:var(--ink)}
+  .no-gl #gl,.no-gl .hint{display:none}
+  .no-gl .links{position:absolute;z-index:6;left:0;right:0;bottom:0;border:0;font-size:13px;padding-bottom:12vh;flex-direction:column;align-items:center;background:none}
+  .no-gl .links a{color:var(--ink)}
+
+  @media(max-width:760px){
+    .bar .meta{display:none}
+    .hint{font-size:10px;letter-spacing:.14em}
+  }
+  @media(prefers-reduced-motion:reduce){.giant span{animation:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5.5 4H12v6.5"/></symbol>
+</svg>
+
+<main class="stage" id="stage">
+  <header class="bar">
+    <img class="sy-lg" src="sy-logo.png" width="1028" height="411" alt="Square Yards">
+    <span class="meta">Brand Kit · 5 brand books</span>
+  </header>
+
+  <h1 class="giant" aria-label="Brand Kit"><span aria-hidden="true">BRAND</span><span aria-hidden="true">KIT</span></h1>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="keys" aria-label="Open a brand book">
+    <button data-open="0">Open Square Yards book</button>
+    <button data-open="1">Open Interior Company book</button>
+    <button data-open="2">Open Urban Money book</button>
+    <button data-open="3">Open Urban Money Wealth book</button>
+    <button data-open="4">Open Azuro book</button>
+  </div>
+
+  <section class="page p-sy" data-page="0" aria-label="Square Yards brand guidelines">
+    <span class="k">Real estate · Brand guidelines</span>
+    <h2>Helping people make confident property decisions with expertise and care.</h2>
+    <ol><li>Brand Introduction</li><li>Visual System</li><li>Typography</li><li>Logo System</li><li>Graphic Element</li><li>Photography Usage</li><li>Print System</li><li>Brand Grid</li><li>Brand Mock-ups</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#fbd96d"></i><i style="background:#000"></i><i style="background:#000454"></i><i style="background:#0e9f6e"></i><i style="background:#fffaf0"></i></div>
+    <a class="cta" href="https://square-yards-brand-guidelines.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+  <section class="page p-ic" data-page="1" aria-label="Interior Company brand guideline">
+    <span class="k">Home interiors · Brand guideline</span>
+    <h2>We create spaces that feel like you.</h2>
+    <ol><li>Brand Introduction</li><li>Logo Design</li><li>Brand Colours</li><li>Brand Element</li><li>Iconography</li><li>Typography</li><li>Art Direction</li><li>Brand Merch</li><li>Marketing</li><li>Customer Touchpoints</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#f27869"></i><i style="background:#f8d37b"></i><i style="background:#160b30"></i><i style="background:#ffffff"></i></div>
+    <a class="cta" href="https://inco-brand-guideline.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+  <section class="page p-um" data-page="2" aria-label="Urban Money brand book">
+    <span class="k">Loans &amp; advice · Brand book</span>
+    <h2>Smart Loans. Sharp Advice. Real Impact.</h2>
+    <ol style="columns:1"><li>Brand Foundations</li><li>Content &amp; Social</li><li>Brand Merch</li><li>Video Production</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#00483d"></i><i style="background:#012322"></i><i style="background:#32e7a4"></i><i style="background:#1cad6a"></i><i style="background:#ffffff"></i></div>
+    <a class="cta" href="https://urban-money-brand-book.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+  <section class="page p-uw" data-page="3" aria-label="Urban Money Wealth brand book">
+    <span class="k">Investments · Brand book</span>
+    <h2>Invest Smart. Grow Steady. Build Wealth.</h2>
+    <ol><li>Brand Foundations</li><li>Logo</li><li>Colour</li><li>Typography</li><li>Visual Language</li><li>Applications</li><li>Elements</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#BE9C5C"></i><i style="background:#D3B46F"></i><i style="background:#0B0E11"></i><i style="background:#EEE9DD"></i><i style="background:#10AF75"></i></div>
+    <a class="cta" href="https://urban-money-brandbook.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+
+  <section class="page p-az" data-page="4" aria-label="Azuro brand book">
+    <span class="k">Home rentals · Brand book</span>
+    <h2>You own the property. We own the hassle.</h2>
+    <ol><li>Foundations</li><li>Logo</li><li>Colour</li><li>Typography</li><li>Visual Language</li><li>Applications</li><li>Elements</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#393F99"></i><i style="background:#F9B50D"></i><i style="background:#221F1F"></i><i style="background:#EBECF5"></i><i style="background:#ffffff"></i></div>
+    <a class="cta" href="https://azuro-brandbook.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+
+  <p class="hint"><b>Pick a book</b> · the crane brings it to you</p>
+  <button class="close" id="close" tabindex="-1">Close ✕</button>
+</main>
+
+<nav class="links" aria-label="Brand books, direct links">
+  <a href="https://square-yards-brand-guidelines.vercel.app" target="_blank" rel="noopener">Square Yards ↗</a>
+  <a href="https://inco-brand-guideline.vercel.app" target="_blank" rel="noopener">Interior Company ↗</a>
+  <a href="https://urban-money-brand-book.vercel.app" target="_blank" rel="noopener">Urban Money ↗</a>
+  <a href="https://urban-money-brandbook.vercel.app" target="_blank" rel="noopener">Urban Money Wealth ↗</a>
+  <a href="https://azuro-brandbook.vercel.app" target="_blank" rel="noopener">Azuro ↗</a>
+</nav>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage'), canvas = document.getElementById('gl'), closeBtn = document.getElementById('close');
+const pages = [...document.querySelectorAll('.page')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 2, H = 2.8, D = 0.62, COV = 0.05;             // one book, in scene units
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) { document.documentElement.classList.add('no-gl'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+/* ---------- light: one soft key from upper left, shadows on a floor that only shows the shadow ---------- */
+const key = new THREE.DirectionalLight(0xfff4e2, 2.6);
+key.position.set(-6, 13, 9); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -13, right: 13, top: 14, bottom: -6, near: 1, far: 50 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; key.shadow.radius = 5;
+scene.add(key, new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 0.75));
+const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(7, 5, -6); scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.ShadowMaterial({ opacity: 0.32 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const shelf = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 1.5), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }));
+shelf.castShadow = shelf.receiveShadow = true; scene.add(shelf);
+
+/* ---------- artwork: each cover is painted from the brand's own palette, type and logo ---------- */
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+const U = 1024 / 22;                                      // layout unit: the cover is 22 units wide
+function art(w, h, paint) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const mono = (g, txt, x, y, col, fam = 'JetBrains Mono', px = .62 * U) => { g.font = `600 ${px}px "${fam}"`; g.fillStyle = col; try { g.letterSpacing = (px * .2) + 'px'; } catch (e) {} g.fillText(txt.toUpperCase(), x, y); try { g.letterSpacing = '0px'; } catch (e) {} };
+
+const BRANDS = [
+  { id: 'sy', name: 'Square Yards', color: '#fbd96d', spineInk: '#000', paper: '#ffffff', logo: 'sy-logo.png',
+    front(g, w, h, L) {
+      g.fillStyle = '#fbd96d'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 2;
+      for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(w * i / 4, 0); g.lineTo(w * i / 4, h); g.stroke(); }
+      for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(0, h * i / 5); g.lineTo(w, h * i / 5); g.stroke(); }
+      ['#000', '#000454', '#0e9f6e'].forEach((c, i) => { g.fillStyle = c; g.fillRect(1.6 * U + i * 1.25 * U, 1.7 * U, 1.1 * U, 1.1 * U); });
+      if (L) { const lw = 17.4 * U; g.drawImage(L, 1.6 * U, h * .37, lw, lw * L.height / L.width); }
+      mono(g, 'Brand Guidelines', 1.6 * U, h - 1.9 * U, '#000');
+    },
+    inside(g, w, h) { g.fillStyle = '#fbd96d'; g.fillRect(0, 0, w, h); g.fillStyle = '#000'; g.font = `800 ${9 * U}px Sora`; g.fillText('09', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#000'); } },
+  { id: 'ic', name: 'Interior Company', color: '#f27869', spineInk: '#fff', paper: '#fff5d8', logo: 'inco-logo.png',
+    grad(g, w, h) { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#f27869'); gr.addColorStop(1, '#f8d37b'); g.fillStyle = gr; g.fillRect(0, 0, w, h); },
+    front(g, w, h, L) {
+      this.grad(g, w, h);
+      if (L) { const lw = 13.5 * U; g.drawImage(L, 1.1 * U, h * .2, lw, lw * L.height / L.width); }
+      g.fillStyle = '#160b30'; g.font = `italic 400 ${1.5 * U}px Fraunces`;
+      g.fillText('We create spaces', 1.6 * U, h * .64); g.fillText('that feel like you.', 1.6 * U, h * .64 + 1.85 * U);
+      mono(g, 'Brand Guideline', 1.6 * U, h - 1.9 * U, '#160b30', 'Inter');
+    },
+    inside(g, w, h) { this.grad(g, w, h); g.fillStyle = '#fff'; g.font = `italic 400 ${9.5 * U}px Fraunces`; g.fillText('10', 1.4 * U, 9.6 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#160b30', 'Inter'); } },
+  { id: 'um', name: 'Urban Money', color: '#00483d', spineInk: '#32e7a4', paper: '#ebf4ef', logo: null,
+    front(g, w, h) {
+      g.fillStyle = '#00483d'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#012322'; g.beginPath(); g.arc(w * .92, h * .1, w * .56, 0, 7); g.fill();
+      const s = 3.4 * U, x = 1.6 * U, y = 1.7 * U; g.fillStyle = '#32e7a4'; g.beginPath(); g.roundRect(x, y, s, s, .8 * U); g.fill();
+      g.save(); g.translate(x + s * .22, y + s * .2); g.scale(s * .56 / 24, s * .56 / 24); g.fillStyle = '#012322';
+      g.fill(new Path2D('M5 7l4-1.4V13H5zM10 4.6L14 3.2V13h-4zM15 2.8L19 1.4V13h-4zM5 14h14v1.5a7 7 0 0 1-14 0z')); g.restore();
+      g.font = `800 ${2.75 * U}px Archivo`; const y0 = h * .5, lh = 2.6 * U;
+      g.fillStyle = '#fff'; g.fillText('URBAN', 1.6 * U, y0); g.fillText('MONEY', 1.6 * U, y0 + lh);
+      g.fillStyle = '#32e7a4'; g.fillText('BRAND', 1.6 * U, y0 + lh * 2); g.fillText('BOOK', 1.6 * U, y0 + lh * 3);
+      mono(g, 'Smart Loans. Sharp Advice.', 1.6 * U, h - 1.9 * U, '#9fc3b8', 'IBM Plex Mono', .56 * U);
+    },
+    inside(g, w, h) { g.fillStyle = '#00483d'; g.fillRect(0, 0, w, h); g.fillStyle = '#32e7a4'; g.font = `800 ${9 * U}px Archivo`; g.fillText('04', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#9fc3b8', 'IBM Plex Mono'); } },
+  { id: 'uw', name: 'UM Wealth', color: '#0B0E11', spineInk: '#D3B46F', paper: '#F7F6F1', logo: 'um-wealth-logo.png',
+    base(g, w, h) {
+      g.fillStyle = '#0B0E11'; g.fillRect(0, 0, w, h);
+      const gr = g.createRadialGradient(w * .95, h * .08, 0, w * .95, h * .08, w * .9); gr.addColorStop(0, 'rgba(211,180,111,.34)'); gr.addColorStop(1, 'rgba(211,180,111,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const b = g.createLinearGradient(0, 0, w, 0); b.addColorStop(0, '#BE9C5C'); b.addColorStop(1, '#D3B46F'); g.strokeStyle = b; g.lineWidth = .14 * U; g.strokeRect(.7 * U, .7 * U, w - 1.4 * U, h - 1.4 * U);
+    },
+    front(g, w, h, L) { this.base(g, w, h); if (L) { const lw = 14 * U; g.drawImage(L, 1.7 * U, h * .22, lw, lw * L.height / L.width); } mono(g, 'Brand Book', 1.7 * U, h - 2.1 * U, '#D3B46F', 'IBM Plex Mono'); },
+    inside(g, w, h) { this.base(g, w, h); const b = g.createLinearGradient(0, 0, 12 * U, 0); b.addColorStop(0, '#BE9C5C'); b.addColorStop(1, '#D3B46F'); g.fillStyle = b; g.font = `800 ${9 * U}px Archivo`; g.fillText('07', 1.6 * U, 9.8 * U); mono(g, 'Chapters inside', 1.9 * U, h - 2.1 * U, '#8E9194', 'IBM Plex Mono'); } },
+  { id: 'az', name: 'Azuro', color: '#393F99', spineInk: '#F9B50D', paper: '#ffffff', logo: 'azuro-cover.png',
+    front(g, w, h, L) { g.fillStyle = '#393F99'; g.fillRect(0, 0, w, h); if (L) g.drawImage(L, 0, 0, w, h); },
+    inside(g, w, h) { g.fillStyle = '#F9B50D'; g.fillRect(0, 0, w, h); g.fillStyle = '#393F99'; g.font = `800 ${9 * U}px Archivo`; g.fillText('07', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#221F1F', 'IBM Plex Mono'); } },
+];
+
+/* ---------- a book: page block, back board, spine, and a front board on a hinge ---------- */
+const edgeTex = art(64, 64, (g) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(60,50,30,.16)'; for (let i = 0; i < 64; i += 4) g.fillRect(i, 0, 1, 64); });
+edgeTex.wrapS = edgeTex.wrapT = THREE.RepeatWrapping; edgeTex.repeat.set(3, 1);
+const board = (color, map) => new THREE.MeshPhysicalMaterial({ color: map ? 0xffffff : color, map: map || null, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3 });
+
+function makeBook(b, logo) {
+  const g = new THREE.Group(), flat = board(b.color);
+  const front = art(1024, 1434, (c, w, h) => b.front(c, w, h, logo)), inside = art(1024, 1434, (c, w, h) => b.inside(c, w, h));
+  const spineT = art(1434, 235, (c, w, h) => { c.fillStyle = b.color; c.fillRect(0, 0, w, h); c.font = `700 ${h * .34}px Sora`; c.fillStyle = b.spineInk; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '10px'; } catch (e) {} c.fillText(b.name.toUpperCase(), w / 2, h / 2 + 4); });
+  spineT.center.set(.5, .5); spineT.rotation = Math.PI / 2;
+
+  const block = new THREE.Mesh(new THREE.BoxGeometry(W - .12, H - .14, D - COV * 2), new THREE.MeshStandardMaterial({ map: edgeTex, roughness: .95 })); block.position.x = .03;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(W - .12, H - .14), new THREE.MeshStandardMaterial({ color: b.paper, roughness: .9 })); paper.position.set(.03, 0, D / 2 - COV + .002);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, COV), flat); back.position.z = -(D - COV) / 2;
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(COV, H, D), [flat, board(b.color, spineT), flat, flat, flat, flat]); spine.position.x = -(W - COV) / 2;
+  const hinge = new THREE.Group(); hinge.position.set(-W / 2, 0, (D - COV) / 2);
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(W, H, COV), [flat, flat, flat, flat, board(b.color, front), board(b.color, inside)]); cover.position.x = W / 2; hinge.add(cover);
+  g.add(block, paper, back, spine, hinge);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return { g, hinge, hingeA: 0, hingeT: 0, b, pos: g.position, vel: new THREE.Vector3(), tPos: new THREE.Vector3(), tQ: new THREE.Quaternion(), base: { p: new THREE.Vector3(), q: new THREE.Quaternion() }, held: false, landed: false, k: 90, c: 13 };
+}
+
+/* ---------- the crane: a cable, a yellow hook block and a black grab plate ---------- */
+const crane = new THREE.Group();
+const yellow = new THREE.MeshStandardMaterial({ color: 0xfbd96d, roughness: .45 }), black = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .5, metalness: .2 });
+const cable = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 60, 8), black); cable.position.y = 30.5;
+const blockM = new THREE.Mesh(new THREE.BoxGeometry(.62, .46, .5), yellow); blockM.position.y = .31;
+const stripe = new THREE.Mesh(new THREE.BoxGeometry(.64, .1, .52), black); stripe.position.y = .31;
+const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .54, 24), black); wheel.rotation.x = Math.PI / 2; wheel.position.y = .6;
+const plate = new THREE.Mesh(new THREE.BoxGeometry(1.1, .08, .62), black); plate.position.y = .04;
+crane.add(cable, blockM, stripe, wheel, plate); crane.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(crane);
+const hook = { pos: crane.position, vel: new THREE.Vector3(), t: new THREE.Vector3(), k: 70, c: 12 };
+
+/* ---------- layout: a row on the floor on wide screens; two on the floor, two on a shelf on phones ---------- */
+let books = [], narrow = false, hookRest = 5, viewTop = 6, opened = null;
+const c1 = new THREE.Vector3(), c2 = new THREE.Vector3();
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), camUp = new THREE.Vector3();
+const TAN = Math.tan(THREE.MathUtils.degToRad(15));
+function layout() {
+  const w = stage.clientWidth, h = stage.clientHeight, a = w / h; narrow = a < 0.9;
+  renderer.setSize(w, h, false); camera.aspect = a; stage.classList.toggle('narrow', narrow);
+  /* one layout at every size: the row of five under the type, scaled to the width of the screen */
+  const slots = [[-4.9, 0, .2, .5], [-2.5, 0, -.5, .26], [-.05, 0, .3, .02], [2.4, 0, -.4, -.24], [4.85, 0, .1, -.48]];
+  shelf.visible = false;
+  const look = a > 1.2 ? 1.95 : 2.3, dist = Math.max(13.5, 7.2 / (TAN * a));
+  viewTop = look + dist * TAN;
+  hookRest = Math.min(look + dist * TAN * .66, 3.55 + .13 * dist * TAN * a + .9);
+  camera.position.set(0, look + .5, dist); camera.lookAt(0, look, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.getWorldDirection(fwd); camUp.set(0, 1, 0).applyQuaternion(camera.quaternion); right.crossVectors(fwd, camUp).normalize();
+  c1.set(0, 3.55, 0).project(camera); stage.style.setProperty('--gy', ((1 - c1.y) / 2 * h).toFixed(1) + 'px');   // keep the type sitting just behind the tops of the books
+  books.forEach((bk, i) => {
+    const [x, y, z, ry] = slots[i];
+    bk.base.p.set(x, y + H / 2, z); bk.base.q.setFromEuler(new THREE.Euler(0, ry, 0)); bk.baseRy = ry;
+    if (!bk.held) { bk.tPos.copy(bk.base.p); bk.tQ.copy(bk.base.q); }
+  });
+  if (opened) placeOpen(opened);
+}
+function placeOpen(bk) {
+  const a = camera.aspect, fit = (narrow ? W : W * 2.1) / .86 / (2 * TAN * a), d = Math.max(H / .64 / (2 * TAN), fit);
+  bk.tPos.copy(camera.position).addScaledVector(fwd, d).addScaledVector(right, narrow ? 0 : W / 2 + .02).addScaledVector(camUp, narrow ? -.12 : -.05);
+  bk.tQ.copy(camera.quaternion);
+}
+
+/* ---------- interaction ---------- */
+let busy = true, hover = null, pageOn = false, ptrIn = false, downAt = null, returnFocus = null;
+const ptr = new THREE.Vector2(0, 0), ray = new THREE.Raycaster();
+const TOP = H / 2;                                          // where the grab plate meets the book
+function pick(e) {
+  const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(books.map(b => b.g), true)[0]; if (!hit) return null;
+  let o = hit.object; while (o && !o.userData.book) o = o.parent; return o ? o.userData.book : null;
+}
+canvas.addEventListener('pointermove', e => { ptrIn = true; const bk = pick(e); hover = (!busy && !opened) ? bk : null; canvas.style.cursor = hover ? 'pointer' : (opened && !busy ? 'zoom-out' : ''); });
+canvas.addEventListener('pointerleave', () => { ptrIn = false; hover = null; });
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
+  if (busy) return; if (opened) return shut(); const bk = pick(e); if (bk) open(bk);
+});
+closeBtn.addEventListener('click', () => shut());
+addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { if (!busy && !opened) open(books[+b.dataset.open], b); }));
+
+async function open(bk, from) {
+  busy = true; hover = null; opened = bk; returnFocus = from || null; canvas.style.cursor = '';
+  hook.t.set(bk.pos.x, hookRest, bk.pos.z); await wait(300);            // swing over the book
+  hook.t.y = bk.pos.y + TOP; await wait(380);                           // drop onto it
+  bk.held = true; bk.k = 46; bk.c = 9.5; stage.classList.add('is-open');
+  placeOpen(bk); hook.t.copy(bk.tPos).addScaledVector(camUp, TOP); await wait(1050);   // carry it to the camera
+  hook.t.y = viewTop + 6; bk.hingeT = Math.PI * .93; bk.k = 120; bk.c = 20; await wait(820);   // let go, the cover swings open
+  pageOn = true; const p = pages[books.indexOf(bk)]; p.classList.add('on'); syncPage(); requestAnimationFrame(() => p.classList.add('in'));
+  closeBtn.tabIndex = 0; busy = false;
+  setTimeout(() => { if (opened === bk) p.querySelector('.cta').focus({ preventScroll: true }); }, 350);
+}
+async function shut() {
+  if (!opened || busy) return; busy = true; const bk = opened, p = pages[books.indexOf(bk)];
+  p.classList.remove('in'); pageOn = false; closeBtn.tabIndex = -1; await wait(160); p.classList.remove('on');
+  bk.hingeT = 0; hook.t.copy(bk.pos).addScaledVector(camUp, TOP); await wait(520);     // cover shuts, the hook comes back for it
+  stage.classList.remove('is-open'); bk.k = 46; bk.c = 9.5;
+  bk.tPos.copy(bk.base.p).setY(bk.base.p.y + .5); bk.tQ.copy(bk.base.q); hook.t.set(bk.base.p.x, bk.base.p.y + .5 + TOP, bk.base.p.z); await wait(950);   // carry it home
+  bk.held = false; bk.k = 90; bk.c = 13; bk.tPos.copy(bk.base.p); hook.t.y = hookRest; await wait(380);                                                     // set it down
+  opened = null; busy = false; if (returnFocus) returnFocus.focus({ preventScroll: true });
+}
+
+/* put the HTML page exactly on the 3D paper */
+function syncPage() {
+  if (!opened || !pageOn) return; const p = pages[books.indexOf(opened)], w = stage.clientWidth, h = stage.clientHeight;
+  c1.set(-W / 2 + .09, H / 2 - .07, D / 2).applyMatrix4(opened.g.matrixWorld).project(camera);
+  c2.set(W / 2 - .03, -H / 2 + .07, D / 2).applyMatrix4(opened.g.matrixWorld).project(camera);
+  const x = (c1.x + 1) / 2 * w, y = (1 - c1.y) / 2 * h, pw = (c2.x - c1.x) / 2 * w, ph = (c1.y - c2.y) / 2 * h;
+  p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; p.style.width = pw.toFixed(1) + 'px'; p.style.height = ph.toFixed(1) + 'px'; p.style.fontSize = (pw / 22).toFixed(2) + 'px';
+}
+
+/* ---------- motion: everything is a damped spring, so things overshoot, swing and settle ---------- */
+const tmpQ = new THREE.Quaternion(), tiltQ = new THREE.Quaternion(), eul = new THREE.Euler(), hov = new THREE.Vector3();
+function spring(o, tx, ty, tz, dt) {
+  o.vel.x += ((tx - o.pos.x) * o.k - o.vel.x * o.c) * dt; o.vel.y += ((ty - o.pos.y) * o.k - o.vel.y * o.c - (o.grav || 0)) * dt; o.vel.z += ((tz - o.pos.z) * o.k - o.vel.z * o.c) * dt;
+  o.pos.addScaledVector(o.vel, dt);
+}
+const sway = new THREE.Vector2(); let last = performance.now(), t = 0;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30); last = now; t += dt;
+  sway.x += ((ptrIn ? ptr.x : 0) - sway.x) * Math.min(1, dt * 4); sway.y += ((ptrIn ? ptr.y : 0) - sway.y) * Math.min(1, dt * 4);
+
+  books.forEach((bk, i) => {
+    hov.copy(bk.tPos); let q = bk.tQ; const hot = hover === bk;
+    if (!bk.held) {
+      hov.y += (hot ? .42 : 0) + (reduce ? 0 : Math.sin(t * 1.3 + i * 1.7) * .012); hov.z += hot ? .5 : 0;
+      eul.set(hot ? -.05 : 0, (hot ? bk.baseRy * .25 : bk.baseRy) + sway.x * .16, 0); q = tmpQ.setFromEuler(eul);
+    }
+    spring(bk, hov.x, hov.y, hov.z, dt);
+    if (!bk.held && bk.pos.y < bk.base.p.y) {                    // the floor is solid: land, bounce, wobble
+      bk.pos.y = bk.base.p.y; if (bk.vel.y < -1.5) bk.wob = Math.min(.09, -bk.vel.y * .006) * (i % 2 ? 1 : -1);
+      bk.vel.y *= -.3; if (bk.grav) { bk.grav = 0; bk.k = 90; bk.c = 13; }
+    }
+    bk.wob = (bk.wob || 0) * Math.exp(-dt * 4.5);
+    eul.set(bk.held ? bk.vel.y * .012 : 0, 0, THREE.MathUtils.clamp(-bk.vel.x * .028, -.5, .5) + bk.wob * Math.sin(t * 15)); tiltQ.setFromEuler(eul);   // lean into the swing
+    const goal = (q === tmpQ ? tmpQ : tmpQ.copy(q)).multiply(tiltQ);
+    bk.g.quaternion.slerp(goal, 1 - Math.exp(-dt * (bk.held ? 6.5 : 9)));
+    bk.hingeA += (bk.hingeT - bk.hingeA) * (1 - Math.exp(-dt * 5.2)); bk.hinge.rotation.y = -bk.hingeA;
+  });
+
+  if (!busy && !opened) hook.t.set(THREE.MathUtils.clamp(sway.x * 5.6, -6, 6), hookRest + Math.sin(t * .9) * .05, .2);
+  spring(hook, hook.t.x, hook.t.y, hook.t.z, dt);
+  crane.rotation.z = THREE.MathUtils.clamp(-hook.vel.x * .035, -.4, .4);
+
+  renderer.render(scene, camera); syncPage(); requestAnimationFrame(frame);
+}
+
+/* ---------- start: paint the covers once fonts and logos are in, then drop the books in under gravity ---------- */
+const fonts = ['800 40px Sora', '700 40px Sora', 'italic 400 40px Fraunces', '800 40px Archivo', '600 20px "JetBrains Mono"', '500 20px "IBM Plex Mono"', '600 20px Inter'];
+await Promise.race([Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+const logos = await Promise.all(BRANDS.map(b => b.logo ? img(b.logo) : null));
+books = BRANDS.map((b, i) => { const bk = makeBook(b, logos[i]); bk.g.userData.book = bk; scene.add(bk.g); return bk; });
+layout(); new ResizeObserver(layout).observe(stage);
+hook.pos.set(0, viewTop + 2, .2); hook.t.set(0, hookRest, .2);
+books.forEach((bk, i) => {
+  bk.g.quaternion.copy(bk.base.q);
+  if (reduce) { bk.pos.copy(bk.base.p); return; }
+  bk.pos.copy(bk.base.p).setY(viewTop + 3 + i * 4.5); bk.g.rotation.z = (i - 2) * .16;
+  bk.k = 0; bk.c = .15; bk.grav = 42;                          // free fall until it meets the floor
+});
+setTimeout(() => { busy = false; }, reduce ? 0 : 2300);
+requestAnimationFrame(frame);
+window.__kit = { books, open, shut, get busy() { return busy; } };
+</script>
+</body>
+</html>
