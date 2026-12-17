@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Square Yards Brand Kit</title>
-<meta name="description" content="Brand books for the seven Square Yards verticals: Square Yards, Interior Company, Urban Money, Urban Money Wealth, Azuro, Square Connect and PropVR.">
+<meta name="description" content="Brand books for the eight Square Yards verticals: Square Yards, Interior Company, Urban Money, Urban Money Wealth, Azuro, Square Connect, PropVR and Studio Inco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=Poppins:wght@500;600;700&display=swap">
 <style>
-  /* Layout: a bright studio. Giant black BRAND KIT type on the wall, seven real 3D brand books standing on the floor in front of it,
+  /* Layout: a bright studio. Giant black BRAND KIT type on the wall, eight real 3D brand books standing on the floor in front of it,
      and a site crane hook overhead that picks a book up and brings it to you. */
   :root{
     color-scheme:light;
@@ -20,6 +20,7 @@
     --uw-obsidian:#0B0E11; --uw-gold-a:#BE9C5C; --uw-gold-b:#D3B46F; --uw-ivory:#F7F6F1;
     --az-blue:#393F99; --az-amber:#F9B50D; --az-ink:#221F1F;
     --sc-purple:#8E5CCB; --sc-deep:#470867; --sc-lilac:#DAC7F7; --sc-disp:"Poppins","Helvetica Neue",Arial,sans-serif;
+    --si-coral:#F27869; --si-aub:#160B30; --si-cream:#FFF7F2;
     --pv-blue:#0D54FE; --pv-violet:#6C68FD; --pv-ink:#262626;
     --sy-disp:"Sora","Helvetica Neue",Arial,sans-serif;
     --sy-sans:"Inter","Helvetica Neue",Arial,sans-serif;
@@ -84,6 +85,8 @@
   .p-sc .cta{background:var(--sc-purple);color:#fff;font-family:var(--sc-disp);font-weight:600}
   .p-pv{--rule:rgba(38,38,38,.16);color:var(--pv-ink)} .p-pv h2{font-family:var(--um-disp)} .p-pv .k{font-family:var(--um-mono)}
   .p-pv .cta{background:linear-gradient(45deg,var(--pv-violet),var(--pv-blue));color:#fff;font-family:var(--um-disp)}
+  .p-si{--rule:rgba(22,11,48,.16);color:var(--si-aub)} .p-si h2{font-family:var(--um-disp)} .p-si .k{font-family:var(--um-mono)}
+  .p-si .cta{background:var(--si-aub);color:var(--si-cream);font-family:var(--um-disp);border-radius:0}
 
   .close{position:absolute;z-index:6;top:clamp(14px,2.6vh,26px);right:var(--gx);font-family:var(--sy-mono);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
     color:var(--sy-yellow);background:var(--ink);padding:11px 16px;border-radius:99px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .35s,transform .35s}
@@ -121,7 +124,7 @@
 <main class="stage" id="stage">
   <header class="bar">
     <img class="sy-lg" src="sy-logo.png" width="1028" height="411" alt="Square Yards">
-    <span class="meta">Brand Kit · 7 brand books</span>
+    <span class="meta">Brand Kit · 8 brand books</span>
   </header>
 
   <h1 class="giant" aria-label="Brand Kit"><span aria-hidden="true">BRAND</span><span aria-hidden="true">KIT</span></h1>
@@ -135,6 +138,7 @@
     <button data-open="4">Open Azuro book</button>
     <button data-open="5">Open Square Connect book</button>
     <button data-open="6">Open PropVR book</button>
+    <button data-open="7">Open Studio Inco book</button>
   </div>
 
   <section class="page p-sy" data-page="0" aria-label="Square Yards brand guidelines">
@@ -190,6 +194,14 @@
     <a class="cta" href="https://propvr-brandbook.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
   </section>
 
+  <section class="page p-si" data-page="7" aria-label="Studio Inco brand book">
+    <span class="k">Interior design and build · Brand book</span>
+    <h2>One studio designs it, builds it and signs it off</h2>
+    <ol><li>Foundations</li><li>Logo</li><li>Colour</li><li>Typography</li><li>Visual Language</li><li>Applications</li></ol>
+    <div class="sw" aria-label="Palette"><i style="background:#F27869"></i><i style="background:#160B30"></i><i style="background:#1A1A1A"></i><i style="background:#FFF7F2"></i><i style="background:#F8D37B"></i></div>
+    <a class="cta" href="https://studio-inco-brandbook.vercel.app" target="_blank" rel="noopener">Open the full brand book <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </section>
+
   <p class="hint"><b>Pick a book</b> · the crane brings it to you</p>
   <button class="close" id="close" tabindex="-1">Close ✕</button>
 </main>
@@ -202,6 +214,7 @@
   <a href="https://azuro-brandbook.vercel.app" target="_blank" rel="noopener">Azuro ↗</a>
   <a href="https://square-connect-brandbook.vercel.app" target="_blank" rel="noopener">Square Connect ↗</a>
   <a href="https://propvr-brandbook.vercel.app" target="_blank" rel="noopener">PropVR ↗</a>
+  <a href="https://studio-inco-brandbook.vercel.app" target="_blank" rel="noopener">Studio Inco ↗</a>
 </nav>
 
 <script type="module">
@@ -312,6 +325,9 @@ const BRANDS = [
   { id: 'pv', name: 'PropVR', color: '#02030B', spineInk: '#fff', paper: '#ffffff', logo: 'propvr-cover.jpg',
     front(g, w, h, L) { g.fillStyle = '#02030B'; g.fillRect(0, 0, w, h); if (L) g.drawImage(L, 0, 0, w, h); },
     inside(g, w, h) { const gr = g.createLinearGradient(0, h, w, 0); gr.addColorStop(0, '#6C68FD'); gr.addColorStop(1, '#0D54FE'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = `800 ${9 * U}px Archivo`; g.fillText('07', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#fff', 'IBM Plex Mono'); } },
+  { id: 'si', name: 'Studio Inco', color: '#F27869', spineInk: '#160B30', paper: '#FFF7F2', logo: 'studio-inco-cover.jpg',
+    front(g, w, h, L) { g.fillStyle = '#F27869'; g.fillRect(0, 0, w, h); if (L) g.drawImage(L, 0, 0, w, h); },
+    inside(g, w, h) { g.fillStyle = '#160B30'; g.fillRect(0, 0, w, h); g.fillStyle = '#F27869'; g.font = `800 ${9 * U}px Archivo`; g.fillText('06', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#FFF7F2', 'IBM Plex Mono'); } },
 ];
 
 /* ---------- a book: page block, back board, spine, and a front board on a hinge ---------- */
@@ -355,10 +371,10 @@ const TAN = Math.tan(THREE.MathUtils.degToRad(15));
 function layout() {
   const w = stage.clientWidth, h = stage.clientHeight, a = w / h; narrow = a < 0.9;
   renderer.setSize(w, h, false); camera.aspect = a; stage.classList.toggle('narrow', narrow);
-  /* one layout at every size: the row of seven under the type, scaled to the width of the screen */
-  const slots = [[-6.8, 0, .2, .52], [-4.55, 0, -.45, .34], [-2.3, 0, .25, .17], [0, 0, -.35, 0], [2.28, 0, .1, -.17], [4.55, 0, -.3, -.33], [6.85, 0, .2, -.48]];
+  /* one layout at every size: the row of eight under the type, scaled to the width of the screen */
+  const slots = [[-7.95, 0, .2, .54], [-5.7, 0, -.45, .38], [-3.43, 0, .25, .23], [-1.14, 0, -.35, .08], [1.14, 0, .1, -.08], [3.43, 0, -.35, -.23], [5.64, 0, -.1, -.37], [8, 0, .15, -.5]];
   shelf.visible = false;
-  const look = a > 1.2 ? 1.95 : 2.3, dist = Math.max(13.5, 9.05 / (TAN * a));
+  const look = a > 1.2 ? 1.95 : 2.3, dist = Math.max(13.5, 10.2 / (TAN * a));
   viewTop = look + dist * TAN;
   hookRest = Math.min(look + dist * TAN * .66, 3.55 + .13 * dist * TAN * a + .9);
   camera.position.set(0, look + .5, dist); camera.lookAt(0, look, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
@@ -457,7 +473,7 @@ function frame(now) {
     bk.hingeA += (bk.hingeT - bk.hingeA) * (1 - Math.exp(-dt * 5.2)); bk.hinge.rotation.y = -bk.hingeA;
   });
 
-  if (!busy && !opened) hook.t.set(THREE.MathUtils.clamp(sway.x * 6.7, -7.1, 7.1), hookRest + Math.sin(t * .9) * .05, .2);
+  if (!busy && !opened) hook.t.set(THREE.MathUtils.clamp(sway.x * 7.8, -8.25, 8.25), hookRest + Math.sin(t * .9) * .05, .2);
   spring(hook, hook.t.x, hook.t.y, hook.t.z, dt);
   crane.rotation.z = THREE.MathUtils.clamp(-hook.vel.x * .035, -.4, .4);
 
@@ -474,7 +490,7 @@ hook.pos.set(0, viewTop + 2, .2); hook.t.set(0, hookRest, .2);
 books.forEach((bk, i) => {
   bk.g.quaternion.copy(bk.base.q);
   if (reduce) { bk.pos.copy(bk.base.p); return; }
-  bk.pos.copy(bk.base.p).setY(viewTop + 3 + i * 4.5); bk.g.rotation.z = (i - 3) * .14;
+  bk.pos.copy(bk.base.p).setY(viewTop + 3 + i * 4.5); bk.g.rotation.z = (i - 3.5) * .12;
   bk.k = 0; bk.c = .15; bk.grav = 42;                          // free fall until it meets the floor
 });
 setTimeout(() => { busy = false; }, reduce ? 0 : 2300);
