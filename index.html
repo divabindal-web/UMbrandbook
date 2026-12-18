@@ -279,15 +279,15 @@ const BRANDS = [
     },
     inside(g, w, h) { g.fillStyle = '#fbd96d'; g.fillRect(0, 0, w, h); g.fillStyle = '#000'; g.font = `800 ${9 * U}px Sora`; g.fillText('09', 1.4 * U, 9.4 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#000'); } },
   { id: 'ic', name: 'Interior Company', color: '#f27869', spineInk: '#fff', paper: '#fff5d8', logo: 'inco-logo.png',
-    grad(g, w, h) { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#f27869'); gr.addColorStop(1, '#f8d37b'); g.fillStyle = gr; g.fillRect(0, 0, w, h); },
+    base(g, w, h) { g.fillStyle = '#f27869'; g.fillRect(0, 0, w, h); },   // Interior Company primary, flat: no gradient
     front(g, w, h, L) {
-      this.grad(g, w, h);
+      this.base(g, w, h);
       if (L) { const lw = 13.5 * U; g.drawImage(L, 1.1 * U, h * .2, lw, lw * L.height / L.width); }
       g.fillStyle = '#160b30'; g.font = `italic 400 ${1.5 * U}px Fraunces`;
       g.fillText('We create spaces', 1.6 * U, h * .64); g.fillText('that feel like you.', 1.6 * U, h * .64 + 1.85 * U);
       mono(g, 'Brand Guideline', 1.6 * U, h - 1.9 * U, '#160b30', 'Inter');
     },
-    inside(g, w, h) { this.grad(g, w, h); g.fillStyle = '#fff'; g.font = `italic 400 ${9.5 * U}px Fraunces`; g.fillText('10', 1.4 * U, 9.6 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#160b30', 'Inter'); } },
+    inside(g, w, h) { this.base(g, w, h); g.fillStyle = '#fff'; g.font = `italic 400 ${9.5 * U}px Fraunces`; g.fillText('10', 1.4 * U, 9.6 * U); mono(g, 'Chapters inside', 1.7 * U, h - 1.9 * U, '#160b30', 'Inter'); } },
   { id: 'um', name: 'Urban Money', color: '#00483d', spineInk: '#32e7a4', paper: '#ebf4ef', logo: null,
     front(g, w, h) {
       g.fillStyle = '#00483d'; g.fillRect(0, 0, w, h);
